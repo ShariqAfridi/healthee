@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthee — Pure Organic Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e41913; --red-dark:#b31410;
+    --brown:#7c3700; --brown-dark:#3c1c00;
+    --white:#ffffff; --cream:#fbf4ee; --paper:#f4e9df; --sage:#eef3e8;
+    --ink:#211405; --muted:#6f5e4f; --line:#eaded0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Fraunces',serif;line-height:1.08;font-weight:600;letter-spacing:-.015em}
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+  .hide{display:none!important}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--red)}
+  .eyebrow::before{content:"❋";font-size:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;padding:15px 30px;border-radius:100px;border:none;transition:transform .2s, box-shadow .2s}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 14px 30px rgba(228,25,19,.28)}
+  .btn-red:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(228,25,19,.34)}
+  .btn-out{background:transparent;color:var(--brown-dark);border:1.6px solid var(--brown-dark)}
+  .btn-out:hover{background:var(--brown-dark);color:#fff;transform:translateY(-3px)}
+  .blob{border-radius:46% 54% 60% 40% / 45% 42% 58% 55%}
+
+  /* HEADER */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.35s}
+  .navwrap{margin:14px auto 0;max-width:1180px;padding:0 18px}
+  .nav{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:100px;padding:10px 12px 10px 18px;box-shadow:0 12px 34px rgba(60,28,0,.08);transition:.35s}
+  header.scrolled .nav{background:rgba(255,255,255,.96);box-shadow:0 14px 36px rgba(60,28,0,.12)}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces';font-weight:600;font-size:22px;color:var(--brown-dark)}
+  .logo .mark{width:38px;height:38px;object-fit:contain;background:var(--brown-dark);border-radius:11px;padding:4px}
+  .menu{display:flex;gap:6px;font-weight:500;font-size:15px}
+  .menu a{padding:9px 16px;border-radius:100px;color:var(--ink);transition:.2s;cursor:pointer}
+  .menu a:hover{background:var(--cream);color:var(--red)}
+  .menu a.active{background:var(--red);color:#fff}
+  .navr{display:flex;align-items:center;gap:10px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:100px;padding:9px 15px;transition:.25s;width:150px}
+  .search:focus-within{border-color:var(--red);background:#fff;width:200px}
+  .search input{border:none;background:transparent;outline:none;font-size:14px;width:100%}
+  .iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:17px;color:var(--brown-dark);position:relative;transition:.2s}
+  .iconbtn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+  .cc{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;min-width:18px;height:18px;border-radius:100px;display:grid;place-items:center;padding:0 4px}
+
+  /* HERO */
+  .hero{position:relative;padding:170px 0 90px;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:640px;height:640px;right:-160px;top:-120px;background:radial-gradient(circle at 30% 30%,rgba(228,25,19,.10),transparent 62%);z-index:0}
+  .hero::after{content:"";position:absolute;width:520px;height:520px;left:-180px;bottom:-160px;background:radial-gradient(circle at 60% 40%,rgba(124,55,0,.10),transparent 62%);z-index:0}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(42px,6vw,74px);margin:16px 0 20px;font-weight:600}
+  .hero h1 em{font-style:italic;color:var(--red)}
+  .hero p{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:30px}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .pills{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap}
+  .hero .pills div{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--brown-dark)}
+  .hero .pills span{color:var(--red)}
+  .heroart{position:relative;height:500px}
+  .heroart .main{position:absolute;inset:0;overflow:hidden;box-shadow:0 40px 80px rgba(60,28,0,.22);animation:morph 14s ease-in-out infinite}
+  .heroart .main img{width:100%;height:100%;object-fit:cover}
+  @keyframes morph{0%,100%{border-radius:46% 54% 60% 40% / 45% 42% 58% 55%}50%{border-radius:58% 42% 40% 60% / 52% 55% 45% 48%}}
+  .float{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 16px 34px rgba(60,28,0,.2);border:5px solid var(--cream)}
+  .float img{width:100%;height:100%;object-fit:cover}
+  .f1{width:120px;height:120px;left:-34px;top:60px;animation:bob 5s ease-in-out infinite}
+  .f2{width:96px;height:96px;right:-24px;bottom:70px;animation:bob 6s ease-in-out infinite .8s}
+  .badgechip{position:absolute;left:-30px;bottom:34px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 18px 40px rgba(60,28,0,.16);display:flex;align-items:center;gap:10px;animation:bob 7s ease-in-out infinite .3s}
+  .badgechip b{font-family:'Fraunces';font-size:20px;color:var(--red);display:block;line-height:1}
+  .badgechip small{font-size:11.5px;color:var(--muted)}
+  .badgechip .ic{width:38px;height:38px;border-radius:12px;background:var(--sage);display:grid;place-items:center;font-size:18px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+  /* TRUST */
+  .trust{background:var(--brown-dark);color:#fff;padding:20px 0}
+  .trust .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .trust div{display:flex;align-items:center;gap:10px;font-family:'Fraunces';font-size:17px;font-weight:600}
+  .trust span{color:#ffd9a0}
+
+  section{position:relative;padding:96px 0}
+  .head{text-align:center;max-width:640px;margin:0 auto 54px}
+  .head h2{font-size:clamp(32px,4.6vw,50px);margin:12px 0 12px}
+  .head p{font-size:17px;color:var(--muted)}
+  .reveal{opacity:0;transform:translateY(38px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+  /* ABOUT */
+  .about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+  .aboutart{position:relative;height:460px}
+  .aboutart .main{position:absolute;inset:0;overflow:hidden;box-shadow:0 34px 70px rgba(60,28,0,.2);border-radius:58% 42% 45% 55% / 55% 48% 52% 45%}
+  .aboutart .main img{width:100%;height:100%;object-fit:cover}
+  .aboutart .leaf{position:absolute;right:-16px;top:-16px;font-size:60px;color:var(--red);opacity:.9;animation:spin 22s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .about h2{font-size:clamp(30px,4.2vw,46px);margin:14px 0 18px;color:var(--brown-dark)}
+  .about p{color:var(--muted);font-size:16.5px;margin-bottom:16px}
+  .valgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .val{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+  .val .ic{font-size:22px;margin-bottom:8px}
+  .val h4{font-family:'Inter';font-size:15px;font-weight:700;margin-bottom:4px}
+  .val p{font-size:13.5px;margin:0}
+
+  /* CATEGORIES */
+  .cats{background:var(--sage)}
+  .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .cat{background:#fff;border-radius:26px;overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s;text-align:center}
+  .cat:hover{transform:translateY(-8px);box-shadow:0 28px 56px rgba(60,28,0,.15)}
+  .cat .ph{height:150px;overflow:hidden;position:relative}
+  .cat .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .cat:hover .ph img{transform:scale(1.1)}
+  .cat .cbx{padding:20px 18px 24px}
+  .cat h3{font-size:19px;color:var(--brown-dark);margin-bottom:6px}
+  .cat p{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .cat a{font-size:13.5px;font-weight:700;color:var(--red);cursor:pointer}
+  .cat a:hover{text-decoration:underline}
+
+  /* PRODUCT CARD (shared) */
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .prod{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .prod:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(60,28,0,.14)}
+  .prod .ph{position:relative;height:210px;overflow:hidden;background:var(--paper)}
+  .prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .prod:hover .ph img{transform:scale(1.08)}
+  .tag{position:absolute;top:12px;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 11px;border-radius:100px;z-index:2;color:#fff}
+  .tag.cat{left:12px;background:rgba(60,28,0,.82);backdrop-filter:blur(4px)}
+  .tag.flag{right:12px;background:var(--red)}
+  .prod .cbx,.prod .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+  .prod .stars{color:var(--red);font-size:12.5px;margin-bottom:6px}
+  .prod .stars small{color:var(--muted);margin-left:5px}
+  .prod h3{font-size:18px;color:var(--brown-dark);margin-bottom:6px}
+  .prod .desc{font-size:13px;color:var(--muted);margin-bottom:14px;flex:1}
+  .prod .row,.prod .buyrow{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+  .prod .price{font-family:'Fraunces';font-size:21px;font-weight:600}
+  .add{background:var(--red);color:#fff;border:none;font-weight:600;font-size:13.5px;padding:11px 18px;border-radius:100px;transition:.2s;box-shadow:0 10px 22px rgba(228,25,19,.24)}
+  .add:hover{background:var(--red-dark);transform:translateY(-2px)}
+  .center{text-align:center;margin-top:46px}
+
+  /* CTA BAND */
+  .band{position:relative;height:460px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+  .band-bg{position:absolute;inset:-8% 0;background:url('https://upload.wikimedia.org/wikipedia/commons/9/95/Fresh_fruit.jpg') center/cover;z-index:1;will-change:transform}
+  .band-tint{position:absolute;inset:0;background:linear-gradient(120deg,rgba(60,28,0,.86),rgba(228,25,19,.6));z-index:2}
+  .band-inner{position:relative;z-index:3;max-width:720px;padding:0 24px}
+  .band h2{font-size:clamp(30px,4.6vw,50px);color:#fff;margin-bottom:14px}
+  .band p{font-size:18px;opacity:.95;margin-bottom:26px}
+  .wavetop,.wavebot{position:absolute;left:0;right:0;z-index:4;line-height:0}
+  .wavetop{top:-1px}.wavebot{bottom:-1px}
+  .wavetop svg,.wavebot svg{width:100%;height:64px;display:block}
+
+  /* REVIEWS */
+  .rev-view{overflow:hidden;max-width:820px;margin:0 auto}
+  .rev-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+  .review{flex:0 0 100%;padding:0 10px}
+  .review .card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px;text-align:center;box-shadow:0 20px 50px rgba(60,28,0,.08)}
+  .review .stars{color:var(--red);font-size:18px;margin-bottom:14px}
+  .review q{font-family:'Fraunces';font-size:22px;line-height:1.4;color:var(--ink);display:block;margin-bottom:20px}
+  .review .who{font-weight:700;color:var(--brown-dark)}
+  .review .who small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+  .dots{display:flex;gap:9px;justify-content:center;margin-top:26px}
+  .dots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(124,55,0,.24);cursor:pointer;transition:.3s;padding:0}
+  .dots button.active{background:var(--red);width:26px;border-radius:6px}
+
+  /* STATS */
+  .stats{background:var(--brown-dark);color:#fff}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+  .stats .num{font-family:'Fraunces';font-size:clamp(36px,5vw,56px);font-weight:700;color:#ffd9a0;line-height:1}
+  .stats .lbl{margin-top:8px;font-size:14px;color:rgba(255,255,255,.82)}
+
+  /* ===== SHOP VIEW ===== */
+  .shopbanner{position:relative;padding:150px 0 130px;text-align:center;overflow:hidden;background:var(--sage)}
+  .shopbanner::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-140px;background:radial-gradient(circle,rgba(228,25,19,.12),transparent 62%)}
+  .shopbanner::after{content:"";position:absolute;width:460px;height:460px;left:-160px;bottom:-160px;background:radial-gradient(circle,rgba(124,55,0,.12),transparent 62%)}
+  .shopbanner .wrap{position:relative;z-index:2}
+  .crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .crumb a{cursor:pointer}.crumb a:hover{color:var(--red)}
+  .shopbanner h1{font-size:clamp(40px,6vw,64px);margin:12px 0 12px}
+  .shopbanner p{font-size:18px;color:var(--muted);max-width:520px;margin:0 auto}
+  .bfloat{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 18px 40px rgba(60,28,0,.2);border:5px solid var(--cream);z-index:2}
+  .bfloat img{width:100%;height:100%;object-fit:cover}
+  .bf1{width:118px;height:118px;left:8%;top:120px;animation:bob 6s ease-in-out infinite}
+  .bf2{width:92px;height:92px;right:9%;top:150px;animation:bob 7s ease-in-out infinite .6s}
+  .bf3{width:76px;height:76px;right:16%;bottom:70px;animation:bob 5.4s ease-in-out infinite .3s}
+  .shopbanner .wavebot{position:absolute;bottom:-1px;left:0;right:0;z-index:3;line-height:0}
+  .shopbanner .wavebot svg{width:100%;height:70px;display:block}
+  .shopbar{padding:34px 0 6px}
+  .shopbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .chips{display:flex;gap:9px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:100px;padding:9px 17px;font-size:13.5px;font-weight:500;transition:.2s;white-space:nowrap}
+  .chip:hover{border-color:var(--red);color:var(--red)}
+  .chip.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 20px rgba(228,25,19,.26)}
+  .rightctrl{display:flex;align-items:center;gap:12px}
+  .count{font-size:14px;color:var(--muted)}
+  .sortsel{border:1px solid var(--line);background:#fff;border-radius:100px;padding:9px 16px;font-size:13.5px;outline:none;cursor:pointer}
+  .shopgridwrap{padding:22px 0 90px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .empty{grid-column:1/-1;text-align:center;padding:70px 0;color:var(--muted)}
+  .empty h3{font-size:24px;color:var(--brown-dark);margin-bottom:8px}
+
+  /* CART DRAWER */
+  .overlay{position:fixed;inset:0;background:rgba(33,20,5,.45);opacity:0;visibility:hidden;transition:.3s;z-index:300}
+  .overlay.open{opacity:1;visibility:visible}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:400px;max-width:90vw;background:#fff;z-index:310;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 60px rgba(60,28,0,.2)}
+  .drawer.open{transform:none}
+  .dh{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+  .dh h3{font-size:22px;color:var(--brown-dark)}
+  .close{border:none;background:var(--cream);width:38px;height:38px;border-radius:50%;font-size:18px;transition:.2s}
+  .close:hover{background:var(--red);color:#fff}
+  .ditems{flex:1;overflow-y:auto;padding:12px 24px}
+  .ci{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .ci img{width:66px;height:66px;border-radius:14px;object-fit:cover;flex:0 0 66px}
+  .ci h4{font-family:'Inter';font-weight:600;font-size:14.5px;margin-bottom:2px}
+  .ci .cp{font-size:13px;color:var(--muted)}
+  .ci .cq{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .ci .cq button{width:24px;height:24px;border:1px solid var(--line);background:#fff;border-radius:6px}
+  .ci .rm{margin-left:auto;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline}
+  .demptylabel{text-align:center;color:var(--muted);padding:50px 0}
+  .dfoot{padding:20px 24px;border-top:1px solid var(--line)}
+  .dtot{display:flex;justify-content:space-between;font-size:16px;margin-bottom:14px}
+  .dtot b{font-family:'Fraunces';font-size:22px}
+  .cobtn{width:100%;background:var(--red);color:#fff;border:none;padding:15px;border-radius:100px;font-weight:600;font-size:16px;box-shadow:0 12px 28px rgba(228,25,19,.3)}
+
+  /* NEWSLETTER + FOOTER (shared) */
+  .news{background:var(--sage);text-align:center}
+  .news .box{background:#fff;border:1px solid var(--line);border-radius:32px;max-width:760px;margin:0 auto;padding:52px 40px;box-shadow:0 24px 60px rgba(60,28,0,.08)}
+  .news h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px;color:var(--brown-dark)}
+  .news p{color:var(--muted);margin-bottom:24px}
+  .subform{display:flex;gap:10px;max-width:460px;margin:0 auto}
+  .subform input{flex:1;border:1px solid var(--line);background:var(--cream);border-radius:100px;padding:15px 22px;font-size:15px;outline:none}
+  footer{background:#2a1400;color:#e9d8c9;padding:64px 0 30px}
+  .fgrid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.2fr;gap:44px}
+  .fgrid h5{color:#fff;font-size:14px;margin-bottom:16px;font-weight:700}
+  .fgrid a{display:block;padding:5px 0;color:#d7c2b0;font-size:14.5px;transition:.2s;cursor:pointer}
+  .fgrid a:hover{color:#ff8a3d}
+  .fbrand .logo{color:#fff;margin-bottom:14px}
+  .fbrand .logo .mark{background:#3c1c00}
+  .fbrand p{font-size:14.5px;color:#c9b2a0;max-width:290px;margin-bottom:16px}
+  .socials{display:flex;gap:10px}
+  .socials a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;transition:.2s}
+  .socials a:hover{background:var(--red);border-color:var(--red)}
+  .fcontact p{color:#c9b2a0;font-size:14.5px;margin-bottom:8px}
+  .fbase{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;font-size:13px;color:#b89c88}
+
+  @media(max-width:960px){
+    .menu{display:none}
+    .hero .wrap,.about .wrap{grid-template-columns:1fr;gap:40px}
+    .heroart{height:400px;order:-1}
+    .catgrid,.pgrid,.grid{grid-template-columns:1fr 1fr}
+    .stats .grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+    .fgrid{grid-template-columns:1fr 1fr;gap:32px}
+    section{padding:72px 0}
+  }
+  @media(max-width:560px){.catgrid,.pgrid,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="navwrap"><div class="nav">
+    <a class="logo" data-view="home"><img class="mark" src="data:image/avif;base64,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" alt="Healthee"> Healthee</a>
+    <nav class="menu">
+      <a data-view="home" class="active">Home</a>
+      <a data-view="shop">Shop</a>
+      <a data-goto="about">About</a>
+      <a data-view="shop">Categories</a>
+      <a data-goto="faq">FAQ</a>
+      <a data-goto="contact">Contact</a>
+    </nav>
+    <div class="navr">
+      <label class="search"><span style="color:var(--muted)">⌕</span><input id="search" placeholder="Search…"></label>
+      <button class="iconbtn" id="cartBtn">🛒<span class="cc" id="cartCount">0</span></button>
+    </div>
+  </div></div>
+</header>
+
+<main>
+<!-- ============ HOME VIEW ============ -->
+<div id="view-home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">100% Organic · Brooklyn, NY</span>
+        <h1>Nature's goodness, <em>bottled</em> for you</h1>
+        <p>Organic fruit vitamins, whole-food supplements and gummies — grown clean, third-party tested, and picked at peak nutrition.</p>
+        <div class="ctas">
+          <a class="btn btn-red" data-view="shop">Shop Organic →</a>
+          <a class="btn btn-out" data-goto="about">Our Story</a>
+        </div>
+        <div class="pills"><div><span>✔</span> Non-GMO</div><div><span>✔</span> Vegan</div><div><span>✔</span> Lab-tested</div></div>
+      </div>
+      <div class="heroart reveal d1">
+        <div class="main blob"><img src="e185f515-e9df-4e8c-9d8c-ec5396d482ef.png" alt="Organic fruit assortment"></div>
+        <div class="float f1"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Kiwi_aka.jpg" alt="Kiwi"></div>
+        <div class="float f2"><img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Raspberries05.jpg" alt="Raspberries"></div>
+        <div class="badgechip"><div class="ic">🌿</div><div><b>4.9★</b><small>12,000+ happy customers</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust"><div class="wrap">
+    <div><span>❋</span> Certified Organic</div><div><span>❋</span> Whole-Food Sourced</div><div><span>❋</span> In-house Nutritionist</div><div><span>❋</span> Same-day Pickup</div>
+  </div></div>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="aboutart reveal"><div class="main"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Pomegranate_fruit.jpg" alt="Organic pomegranate"></div><div class="leaf">❋</div></div>
+      <div class="reveal d1">
+        <span class="eyebrow">Our Mission</span>
+        <h2>Wellness that starts with real, whole fruit</h2>
+        <p>Healthee began as a neighborhood health food store with one belief: what goes in your body should be as close to nature as possible. Every product we make is built on organic, whole-food ingredients — never synthetic fillers or hype.</p>
+        <p>We're defined by three things: uncompromising quality, honest guidance, and nutrition you can actually taste.</p>
+        <div class="valgrid">
+          <div class="val"><div class="ic">🍃</div><h4>Clean Sourcing</h4><p>Organic farms, traceable every step.</p></div>
+          <div class="val"><div class="ic">🔬</div><h4>Third-Party Tested</h4><p>Every batch, independently verified.</p></div>
+          <div class="val"><div class="ic">💬</div><h4>Honest Advice</h4><p>Guidance from real nutritionists.</p></div>
+          <div class="val"><div class="ic">🌎</div><h4>Kind to Planet</h4><p>Recyclable, low-waste packaging.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cats">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Shop by Category</span><h2>Find your daily ritual</h2><p>Organic essentials for every body and every goal.</p></div>
+      <div class="catgrid">
+        <div class="cat reveal"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Citrus_fruits.jpg" alt="Vitamins"></div><div class="cbx"><h3>Vitamins</h3><p>Whole-food daily essentials.</p><a data-cat="vitamins">View all →</a></div></div>
+        <div class="cat reveal d1"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Pomegranate_fruit.jpg" alt="Supplements"></div><div class="cbx"><h3>Supplements</h3><p>Targeted organic support.</p><a data-cat="supplements">View all →</a></div></div>
+        <div class="cat reveal d2"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Watermelon_cross_BNC.jpg" alt="Sports Nutrition"></div><div class="cbx"><h3>Sports Nutrition</h3><p>Clean fuel & hydration.</p><a data-cat="sports">View all →</a></div></div>
+        <div class="cat reveal d3"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Figs.jpg" alt="Botanicals"></div><div class="cbx"><h3>Botanicals &amp; Herbs</h3><p>Time-honored plant care.</p><a data-cat="botanicals">View all →</a></div></div>
+        <div class="cat reveal"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Cherry_Stella444.jpg" alt="Baby & Children"></div><div class="cbx"><h3>Baby &amp; Children</h3><p>Gentle, fruity, kid-loved.</p><a data-cat="baby">View all →</a></div></div>
+        <div class="cat reveal d1"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Mango_-_single.jpg" alt="Bath & Beauty"></div><div class="cbx"><h3>Bath &amp; Beauty</h3><p>Glow from the inside out.</p><a data-cat="beauty">View all →</a></div></div>
+        <div class="cat reveal d2"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Table_grapes_on_white.jpg" alt="Weight Loss"></div><div class="cbx"><h3>Weight Loss</h3><p>Balanced, gentle metabolism.</p><a data-cat="weight">View all →</a></div></div>
+        <div class="cat reveal d3"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Avocado.jpeg" alt="Natural Grocery"></div><div class="cbx"><h3>Natural Grocery</h3><p>Whole-food pantry staples.</p><a data-cat="grocery">View all →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Featured Products</span><h2>Loved by our community</h2><p>Freshly stocked and vetted by our in-house nutritionist.</p></div>
+      <div class="pgrid" id="featured"></div>
+      <div class="center reveal"><a class="btn btn-red" data-view="shop">View All Products →</a></div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wavetop"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#fbf4ee" d="M0,0 L0,34 C240,64 480,64 720,38 C960,12 1200,12 1440,36 L1440,0 Z"></path></svg></div>
+    <div class="band-bg" id="bandBg"></div><div class="band-tint"></div>
+    <div class="band-inner reveal">
+      <span class="eyebrow" style="color:#ffd9a0">Backed by care</span>
+      <h2>Your daily ritual, done right</h2>
+      <p>Book a free 15-minute consult with our nutritionist and build an organic routine around your body.</p>
+      <a class="btn btn-red" data-goto="contact">Book Free Consult →</a>
+    </div>
+    <div class="wavebot"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#fbf4ee" d="M0,64 L0,30 C240,0 480,0 720,26 C960,52 1200,52 1440,28 L1440,64 Z"></path></svg></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Reviews</span><h2>What people are saying</h2></div>
+      <div class="rev-view reveal d1">
+        <div class="rev-track" id="revTrack">
+          <div class="review"><div class="card"><div class="stars">★★★★★</div><q>The immunity gummies actually taste like real fruit — my kids ask for them. Finally an organic brand I trust.</q><div class="who">Amara P.<small>Brooklyn, NY</small></div></div></div>
+          <div class="review"><div class="card"><div class="stars">★★★★★</div><q>I love that everything is third-party tested. The nutritionist consult helped me pick exactly what I needed.</q><div class="who">Daniel R.<small>Queens, NY</small></div></div></div>
+          <div class="review"><div class="card"><div class="stars">★★★★★</div><q>Clean ingredients, beautiful packaging, and fast pickup. Healthee is my whole-family go-to now.</q><div class="who">Sofia L.<small>Manhattan, NY</small></div></div></div>
+        </div>
+        <div class="dots" id="revDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap"><div class="grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="reveal"><div class="num" data-count="500" data-suffix="+">0</div><div class="lbl">Organic products</div></div>
+      <div class="reveal d1"><div class="num" data-count="15" data-suffix=" yrs">0</div><div class="lbl">Serving Brooklyn</div></div>
+      <div class="reveal d2"><div class="num" data-count="4.9" data-suffix="★" data-dec="1">0</div><div class="lbl">Average rating</div></div>
+      <div class="reveal d3"><div class="num" data-count="12000" data-suffix="+">0</div><div class="lbl">Happy customers</div></div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ============ SHOP VIEW ============ -->
+<div id="view-shop" class="hide">
+  <section class="shopbanner">
+    <div class="wrap">
+      <div class="crumb"><a data-view="home">Home</a> / Shop</div>
+      <span class="eyebrow">Certified Organic</span>
+      <h1>The Organic Shop</h1>
+      <p>Whole-food vitamins, gummies and supplements — grown clean and third-party tested.</p>
+    </div>
+    <div class="bfloat bf1"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Kiwi_aka.jpg" alt=""></div>
+    <div class="bfloat bf2"><img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Raspberries05.jpg" alt=""></div>
+    <div class="bfloat bf3"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Lemon.jpg" alt=""></div>
+    <div class="wavebot"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#fbf4ee" d="M0,70 L0,30 C240,72 480,72 720,42 C960,12 1200,12 1440,38 L1440,70 Z"></path></svg></div>
+  </section>
+  <div class="shopbar"><div class="wrap">
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="vitamins">Vitamins</button>
+      <button class="chip" data-cat="supplements">Supplements</button>
+      <button class="chip" data-cat="sports">Sports Nutrition</button>
+      <button class="chip" data-cat="botanicals">Botanicals &amp; Herbs</button>
+      <button class="chip" data-cat="baby">Baby &amp; Children</button>
+      <button class="chip" data-cat="beauty">Bath &amp; Beauty</button>
+      <button class="chip" data-cat="weight">Weight Loss</button>
+      <button class="chip" data-cat="grocery">Natural Grocery</button>
+      <button class="chip" data-cat="new">New</button>
+      <button class="chip" data-cat="specials">Specials</button>
+    </div>
+    <div class="rightctrl">
+      <span class="count" id="count"></span>
+      <select class="sortsel" id="sort"><option value="featured">Featured</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="name">Name: A → Z</option></select>
+    </div>
+  </div></div>
+  <div class="shopgridwrap"><div class="wrap"><div class="grid" id="grid"></div></div></div>
+</div>
+</main>
+
+<!-- ===== SHARED NEWSLETTER + FOOTER ===== -->
+<section class="news" id="contact">
+  <div class="wrap"><div class="box reveal">
+    <span class="eyebrow">Stay in the loop</span>
+    <h2>Get 10% off your first order</h2>
+    <p>Seasonal wellness tips, organic new arrivals, and members-only specials.</p>
+    <form class="subform" onsubmit="return false"><input type="email" placeholder="Your email address" required><button type="submit" class="btn btn-red">Subscribe</button></form>
+  </div></div>
+</section>
+
+<footer id="faq">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" data-view="home"><img class="mark" src="data:image/avif;base64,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" alt="Healthee"> Healthee</a>
+        <p>Your neighborhood organic health store — whole-food vitamins, fresh juices and honest guidance.</p>
+        <div class="socials"><a href="#">◎</a><a href="#">f</a><a href="#">𝕏</a><a href="#">♪</a></div>
+      </div>
+      <div><h5>Shop</h5><a data-cat="vitamins">Vitamins</a><a data-cat="supplements">Supplements</a><a data-cat="sports">Sports Nutrition</a><a data-cat="botanicals">Botanicals</a><a data-view="shop">All Products</a></div>
+      <div><h5>Company</h5><a data-goto="about">About Us</a><a data-view="shop">Shop</a><a data-goto="faq">FAQ</a><a data-goto="contact">Contact</a></div>
+      <div class="fcontact"><h5>Visit &amp; Contact</h5><p>1267 50th Street<br>Brooklyn, NY 11219</p><p>☎ 718 871 7100</p><p>office@healtheeny.com</p><p style="color:#8f7a66;margin-top:10px">Mon–Fri 9–7 · Sat 10–6 · Sun 11–5</p></div>
+    </div>
+    <div class="fbase"><span>© 2026 Healthee. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><h3>Your Cart</h3><button class="close" id="closeCart">✕</button></div>
+  <div class="ditems" id="ditems"></div>
+  <div class="dfoot"><div class="dtot"><span>Subtotal</span><b id="subtotal">$0</b></div><button class="cobtn">Checkout →</button></div>
+</aside>
+
+<script>
+const U="https://upload.wikimedia.org/wikipedia/commons/";
+const IMG={citrus:"e/e0/Citrus_fruits.jpg",pom:"6/6b/Pomegranate_fruit.jpg",kiwi:"d/d3/Kiwi_aka.jpg",mango:"4/49/Mango_-_single.jpg",grapes:"b/bb/Table_grapes_on_white.jpg",pine:"c/cb/Pineapple_and_cross_section.jpg",cherry:"b/bb/Cherry_Stella444.jpg",water:"a/ae/Watermelon_cross_BNC.jpg",rasp:"6/69/Raspberries05.jpg",avo:"1/1d/Avocado.jpeg",figs:"7/78/Figs.jpg",apple:"1/15/Red_Apple.jpg",lemon:"e/e4/Lemon.jpg"};
+const CATLABEL={vitamins:"Vitamins",supplements:"Supplements",sports:"Sports Nutrition",botanicals:"Botanicals",baby:"Baby & Children",beauty:"Bath & Beauty",weight:"Weight Loss",grocery:"Natural Grocery"};
+const PRODUCTS=[
+ {id:1,name:"Organic Immunity Gummies",cat:"vitamins",tags:["specials"],price:19,img:IMG.citrus,rating:4.9,rc:412,desc:"Whole-food vitamin C & elderberry."},
+ {id:2,name:"Whole-Food Vitamin C",cat:"vitamins",tags:["new"],price:18,img:IMG.pom,rating:4.8,rc:210,desc:"From organic acerola & citrus."},
+ {id:3,name:"Berry Multivitamin",cat:"vitamins",tags:[],price:22,img:IMG.rasp,rating:4.9,rc:530,desc:"Complete daily nutrition, berry-based."},
+ {id:4,name:"Antioxidant Complex",cat:"supplements",tags:["new"],price:24,img:IMG.cherry,rating:4.7,rc:168,desc:"Cherry & pomegranate polyphenols."},
+ {id:5,name:"Omega Algae Oil",cat:"supplements",tags:[],price:29,img:IMG.avo,rating:4.8,rc:301,desc:"Plant-based omega-3, vegan."},
+ {id:6,name:"Plant Protein Boost",cat:"sports",tags:["specials"],price:34,img:IMG.water,rating:4.9,rc:277,desc:"Organic protein for active days."},
+ {id:7,name:"Electrolyte Hydration",cat:"sports",tags:["new"],price:20,img:IMG.lemon,rating:4.6,rc:143,desc:"Citrus electrolytes, no additives."},
+ {id:8,name:"Adaptogen Botanicals",cat:"botanicals",tags:["new"],price:23,img:IMG.figs,rating:4.7,rc:98,desc:"Organic herbs for daily balance."},
+ {id:9,name:"Greens Superfood",cat:"grocery",tags:[],price:31,img:IMG.kiwi,rating:4.8,rc:187,desc:"Whole-food greens & fruit blend."},
+ {id:10,name:"Kids Fruit Gummies",cat:"baby",tags:["specials"],price:16,img:IMG.cherry,rating:4.9,rc:356,desc:"Organic essentials kids love."},
+ {id:11,name:"Beauty Collagen",cat:"beauty",tags:["specials"],price:27,img:IMG.pine,rating:4.8,rc:264,desc:"Fruit-sourced glow support."},
+ {id:12,name:"Gentle Detox Cleanse",cat:"weight",tags:[],price:21,img:IMG.grapes,rating:4.5,rc:120,desc:"Everyday organic cleanse."},
+ {id:13,name:"Elderberry Immune",cat:"botanicals",tags:["specials"],price:26,img:IMG.rasp,rating:4.9,rc:389,desc:"Classic immune botanical."},
+ {id:14,name:"Prenatal Whole-Food",cat:"baby",tags:["new"],price:28,img:IMG.apple,rating:4.9,rc:203,desc:"Gentle, complete prenatal nutrition."},
+ {id:15,name:"Radiance Skin",cat:"beauty",tags:["new"],price:33,img:IMG.mango,rating:4.7,rc:176,desc:"Mango & biotin for skin & hair."},
+ {id:16,name:"Metabolism Support",cat:"weight",tags:["specials"],price:25,img:IMG.citrus,rating:4.4,rc:88,desc:"Green-tea & citrus balance."}
+];
+const cart={};let curCat="all",curSort="featured",curSearch="";
+const grid=document.getElementById('grid'),countEl=document.getElementById('count');
+function stars(r){const f=Math.round(r);return '★★★★★'.slice(0,f)+'☆☆☆☆☆'.slice(0,5-f);}
+
+// ---- reveal / counters observers ----
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+function activateReveals(root){root.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));}
+const cio=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),suf=el.dataset.suffix||'';const s=performance.now();function tk(n){const p=Math.min(1,(n-s)/1500),v=t*(1-Math.pow(1-p,3));el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(p<1)requestAnimationFrame(tk);}requestAnimationFrame(tk);cio.unobserve(el);}}),{threshold:.5});
+
+// ---- featured (home) ----
+const FEAT=[1,2,3,8].map(id=>PRODUCTS.find(p=>p.id===id));
+document.getElementById('featured').innerHTML=FEAT.map((x,i)=>{const flag=x.tags.includes('new')?'<span class="tag flag">New</span>':(x.tags.includes('specials')?'<span class="tag flag" style="background:var(--brown-dark)">Special</span>':'');
+ return `<article class="prod reveal ${i?('d'+i):''}"><div class="ph">${flag}<img src="${U+x.img}" alt="${x.name}" loading="lazy"></div><div class="cbx"><div class="stars">${stars(x.rating)}</div><h3>${x.name}</h3><div class="row"><span class="price">$${x.price}</span><button class="add" data-add="${x.id}">Add +</button></div></div></article>`;}).join('');
+
+// ---- shop grid ----
+function visible(){let l=PRODUCTS.filter(p=>{const c=curCat==='all'?true:(p.cat===curCat||p.tags.includes(curCat));const s=!curSearch||p.name.toLowerCase().includes(curSearch)||(CATLABEL[p.cat]||'').toLowerCase().includes(curSearch);return c&&s;});
+ if(curSort==='low')l.sort((a,b)=>a.price-b.price);else if(curSort==='high')l.sort((a,b)=>b.price-a.price);else if(curSort==='name')l.sort((a,b)=>a.name.localeCompare(b.name));return l;}
+function renderShop(){const l=visible();countEl.textContent=l.length+' product'+(l.length!==1?'s':'');
+ if(!l.length){grid.innerHTML='<div class="empty"><h3>No products found</h3><p>Try another category or search term.</p></div>';return;}
+ grid.innerHTML=l.map(p=>{const flag=p.tags.includes('new')?'<span class="tag flag">New</span>':(p.tags.includes('specials')?'<span class="tag flag" style="background:var(--brown-dark)">Special</span>':'');
+  return `<article class="prod"><div class="ph"><span class="tag cat">${CATLABEL[p.cat]||p.cat}</span>${flag}<img src="${U+p.img}" alt="${p.name}" loading="lazy"></div><div class="body"><div class="stars">${stars(p.rating)}<small>${p.rating} (${p.rc})</small></div><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="buyrow"><span class="price">$${p.price}</span><button class="add" data-add="${p.id}">Add to Cart</button></div></div></article>`;}).join('');}
+
+// ---- view switching ----
+const vHome=document.getElementById('view-home'),vShop=document.getElementById('view-shop');
+function showView(name){
+  const shop=name==='shop';
+  vShop.classList.toggle('hide',!shop);vHome.classList.toggle('hide',shop);
+  document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('active',a.dataset.view===name));
+  if(shop){renderShop();}
+  window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
+  activateReveals(shop?vShop:vHome);
+}
+function goShopCat(cat){curCat=cat||'all';document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.cat===curCat));showView('shop');}
+
+// global click handling for data-view / data-goto / data-cat
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-view]');const g=e.target.closest('[data-goto]');const c=e.target.closest('[data-cat]');const add=e.target.closest('[data-add]');
+  if(add){addToCart(+add.dataset.add,1);return;}
+  if(c&&(c.tagName==='A'||c.classList.contains('cat'))&&!c.classList.contains('chip')){e.preventDefault();goShopCat(c.dataset.cat);return;}
+  if(v){e.preventDefault();showView(v.dataset.view);return;}
+  if(g){e.preventDefault();if(vShop.classList.contains('hide')===false)showView('home');const t=document.getElementById(g.dataset.goto);setTimeout(()=>t&&t.scrollIntoView({behavior:'smooth'}),60);return;}
+});
+
+// chips (shop)
+document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');curCat=c.dataset.cat;renderShop();});
+document.getElementById('sort').addEventListener('change',e=>{curSort=e.target.value;renderShop();});
+document.getElementById('search').addEventListener('input',e=>{curSearch=e.target.value.toLowerCase().trim();if(vShop.classList.contains('hide'))showView('shop');else renderShop();});
+
+// cart
+const drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
+function openCart(){drawer.classList.add('open');overlay.classList.add('open');}
+function closeCart(){drawer.classList.remove('open');overlay.classList.remove('open');}
+document.getElementById('cartBtn').addEventListener('click',openCart);document.getElementById('closeCart').addEventListener('click',closeCart);overlay.addEventListener('click',closeCart);
+function addToCart(id,n){cart[id]=(cart[id]||0)+n;updateCart();openCart();}
+function updateCart(){const items=Object.keys(cart).map(id=>({p:PRODUCTS.find(x=>x.id==id),q:cart[id]}));const ti=items.reduce((s,i)=>s+i.q,0);document.getElementById('cartCount').textContent=ti;
+ const box=document.getElementById('ditems');if(!items.length){box.innerHTML='<div class="demptylabel">Your cart is empty.<br>Add some organic goodness 🍊</div>';document.getElementById('subtotal').textContent='$0';return;}
+ box.innerHTML=items.map(({p,q})=>`<div class="ci"><img src="${U+p.img}" alt="${p.name}"><div style="flex:1"><h4>${p.name}</h4><div class="cp">$${p.price} each</div><div class="cq"><button data-cact="dec" data-id="${p.id}">−</button><span>${q}</span><button data-cact="inc" data-id="${p.id}">+</button><button class="rm" data-cact="rm" data-id="${p.id}">Remove</button></div></div><div class="price" style="font-size:16px">$${p.price*q}</div></div>`).join('');
+ document.getElementById('subtotal').textContent='$'+items.reduce((s,i)=>s+i.p.price*i.q,0);}
+document.getElementById('ditems').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.cact)return;const id=+b.dataset.id;if(b.dataset.cact==='inc')cart[id]++;if(b.dataset.cact==='dec')cart[id]=Math.max(0,cart[id]-1);if(b.dataset.cact==='rm')cart[id]=0;if(cart[id]===0)delete cart[id];updateCart();});
+
+// header shadow + parallax band + counters
+const hdr=document.getElementById('hdr'),bandBg=document.getElementById('bandBg');
+addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>16);const band=document.querySelector('.band');if(band&&bandBg&&!vHome.classList.contains('hide')){const r=band.getBoundingClientRect();bandBg.style.transform='translateY('+((r.top-innerHeight)*0.08)+'px)';}},{passive:true});
+document.querySelectorAll('.num').forEach(el=>cio.observe(el));
+
+// reviews carousel
+const rt=document.getElementById('revTrack'),rd=document.getElementById('revDots'),rn=rt.children.length;let ri=0;
+for(let i=0;i<rn;i++){const b=document.createElement('button');if(!i)b.classList.add('active');b.onclick=()=>{ri=i;upd();};rd.appendChild(b);}
+function upd(){rt.style.transform='translateX(-'+(ri*100)+'%)';[...rd.children].forEach((d,i)=>d.classList.toggle('active',i===ri));}
+setInterval(()=>{ri=(ri+1)%rn;upd();},4600);
+
+activateReveals(document);updateCart();
+</script>
+</body>
+</html>
